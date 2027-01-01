@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Noodle Guild | Macaroni Manda</title>
+
+<style>
+:root {
+    --bg: #17131f;
+    --panel: #21172f;
+    --purple: #6d28d9;
+    --lavender: #b794f4;
+    --pink: #ff4fa3;
+    --gold: #ffd65a;
+    --cream: #fff1c9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: var(--cream);
+    font-family: "Fredoka", "Segoe UI", sans-serif;
+    background:
+        radial-gradient(ellipse at top, #372451, transparent 65%),
+        var(--bg);
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 65px 20px 30px;
+}
+
+.star {
+    font-size: 65px;
+    color: var(--gold);
+    text-shadow: 0 0 30px #ffd65a88;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-10px); }
+}
+
+h1 {
+    font-size: clamp(36px, 7vw, 65px);
+    color: var(--gold);
+    margin: 12px 0;
+}
+
+h2 {
+    color: var(--lavender);
+    margin-top: 0;
+}
+
+.subtitle {
+    color: var(--lavender);
+    font-size: 17px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--lavender);
+    background: var(--panel);
+    border: 1px solid #b794f433;
+    padding: 12px 18px;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+nav a:hover {
+    background: var(--purple);
+    color: white;
+}
+
+main {
+    max-width: 1100px;
+    padding: 20px;
+    margin: auto;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid #b794f433;
+    border-radius: 22px;
+    padding: 25px;
+    margin-bottom: 24px;
+}
+
+.featured {
+    background: linear-gradient(135deg, #372451, #21172f);
+    border-color: #b794f477;
+    box-shadow: 0 0 35px #6d28d922;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.quest {
+    padding: 15px 0;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.quest:last-child {
+    border-bottom: none;
+}
+
+.quest strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.muted {
+    color: var(--lavender);
+    font-size: 14px;
+}
+
+.progress {
+    background: #ffffff12;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0 10px;
+}
+
+#progressFill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, var(--purple), var(--pink), var(--gold));
+    border-radius: 20px;
+    transition: width 1s ease;
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+}
+
+.calendar-card {
+    padding: 16px;
+    background: #17131f;
+    border: 1px solid #ffffff15;
+    border-radius: 14px;
+}
+
+.calendar-card.current {
+    border-color: var(--gold);
+    box-shadow: 0 0 20px #ffd65a22;
+}
+
+.calendar-card.upcoming {
+    opacity: 0.65;
+}
+
+footer {
+    text-align: center;
+    color: var(--lavender);
+    padding: 30px;
+    font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="star">✦</div>
+    <h1>The Noodle Guild</h1>
+    <div class="subtitle">
+        Macaroni Manda · 31 Days of Birthday
+    </div>
+    <p>January 1–31, 2027</p>
+    <p class="muted" id="statusMessage"></p>
+</header>
+
+<nav>
+    <a href="#today">Today's Quest</a>
+    <a href="#bonus">Bonus Quests</a>
+    <a href="#calendar">Calendar</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#shop">Stardust Shop</a>
+</nav>
+
+<main>
+
+    <section class="panel featured" id="today">
+        <div class="muted" id="chapter">Loading campaign...</div>
+        <h2 id="questName"></h2>
+        <p id="questDescription"></p>
+        <strong class="gold" id="questXP"></strong>
+
+        <div class="progress">
+            <div id="progressFill"></div>
+        </div>
+
+        <div class="muted" id="dayProgress"></div>
+    </section>
+
+    <div class="grid" id="bonus">
+
+        <section class="panel">
+            <h2>☀ Daily Quests</h2>
+            <div id="dailyQuests"></div>
+        </section>
+
+        <section class="panel">
+            <h2>☾ Weekly Quests</h2>
+            <div id="weeklyQuests"></div>
+        </section>
+
+    </div>
+
+    <section class="panel" id="calendar">
+        <h2>⚔ Adventure Calendar</h2>
+        <div class="calendar" id="calendarList"></div>
+    </section>
+
+    <section class="panel" id="leaderboard">
+        <h2>♛ Guild Leaderboard</h2>
+        <p class="muted" id="leaderboardUpdated"></p>
+        <div id="leaderboardList"></div>
+    </section>
+
+    <section class="panel" id="shop">
+        <h2>✦ Stardust Emporium</h2>
+        <p class="muted">
+            Spend your earned Stardust on available stream rewards.
+        </p>
+        <div class="grid" id="rewardList"></div>
+    </section>
+
+    <section class="panel">
+        <h2>♡ Join the Adventure</h2>
+        <p>You can earn Adventure XP without spending money!</p>
+        <p>Head over to Manda's Discord server and grab the
+        Birthday Adventurer role to participate.</p>
+
+        <div class="quest">
+            <strong>#birthday-guide</strong>
+            <span class="muted">Learn how the adventure works.</span>
+        </div>
+
+        <div class="quest">
+            <strong>#quest-board</strong>
+            <span class="muted">Daily announcements and missions.</span>
+        </div>
+
+        <div class="quest">
+            <strong>#guild-tavern</strong>
+            <span class="muted">Chat, participate and submit quests.</span>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    ✦ Macaroni Manda · Noodle Guild · 2027 ✦
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function add(parent, tag, content, className = "") {
+    const element = document.createElement(tag);
+    element.textContent = content;
+    element.className = className;
+    parent.appendChild(element);
+    return element;
+}
+
+function render(data) {
+
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: data.timeZone || "America/Chicago",
+        year: "numeric",
+        month: "numeric",
+        day: "numeric"
+    }).formatToParts(new Date());
+
+    const date = Object.fromEntries(
+        parts.map(part => [part.type, part.value])
+    );
+
+    const dateNumber =
+        Number(date.year) * 10000 +
+        Number(date.month) * 100 +
+        Number(date.day);
+
+    const active = dateNumber >= 20270101 &&
+                   dateNumber <= 20270131;
+
+    const ended = dateNumber > 20270131;
+
+    const day = active ? Number(date.day) : ended ? 31 : 0;
+
+    const quest = data.campaignQuests.find(q => q.day === day);
+
+    const chapter = data.chapters.find(c =>
+        day >= c.startDay && day <= c.endDay
+    );
+
+    $("statusMessage").textContent =
+        data.sourceMode === "TEST"
+        ? "Preview mode · Live standings not yet published"
+        : "";
+
+    $("chapter").textContent = active && chapter
+        ? `Chapter ${chapter.id} — ${chapter.name}`
+        : "The Birthday Adventure";
+
+    $("questName").textContent = active && quest
+        ? quest.name
+        : ended ? "Adventure Complete!" : "Adventure Coming Soon";
+
+    $("questDescription").textContent = active && quest
+        ? quest.description
+        : ended ? "Thank you for adventuring with us!" : "The Guild awaits!";
+
+    $("questXP").textContent = active && quest
+        ? `+${quest.xp} Adventure XP${quest.liveOnly ? " · Live participation required" : ""}`
+        : "";
+
+    $("progressFill").style.width = `${day / 31 * 100}%`;
+    $("dayProgress").textContent = `Day ${day} of 31`;
+
+    [
+        "dailyQuests", "weeklyQuests", "calendarList",
+        "leaderboardList", "rewardList"
+    ].forEach(id => $(id).replaceChildren());
+
+    for (const q of data.bonusQuests) {
+
+        const container = q.period === "daily"
+            ? $("dailyQuests")
+            : $("weeklyQuests");
+
+        const row = add(container, "div", "", "quest");
+
+        add(row, "strong", q.name);
+        add(row, "span", `+${q.xp} XP`, "gold");
+
+        if (q.checkinAlias) {
+            add(row, "p", "Counts as your daily check-in.", "muted");
+        }
+    }
+
+    for (const q of data.campaignQuests) {
+
+        const current = active && q.day === day;
+
+        const card = add(
+            $("calendarList"),
+            "div",
+            "",
+            "calendar-card" +
+            (current ? " current" : q.day > day ? " upcoming" : "")
+        );
+
+        add(card, "div", `January ${q.day}`, "muted");
+        add(card, "h3", q.name);
+        add(card, "p", `${q.xp} XP`, "gold");
+
+        add(card, "div",
+            current ? "✦ Today's Quest"
+            : q.day > day ? "🔒 Upcoming"
+            : "Past quest",
+            "muted"
+        );
+
+        if (current) {
+            add(card, "p", q.description);
+        }
+    }
+
+    if (data.sourceMode === "LIVE" && data.leaderboard.length) {
+
+        $("leaderboardUpdated").textContent =
+            "Standings are updated periodically.";
+
+        for (const player of data.leaderboard) {
+            const row = add($("leaderboardList"), "div", "", "quest");
+
+            add(row, "strong",
+                `#${player.position} — ${player.username}`);
+
+            add(row, "span", `${player.xp} XP`, "gold");
+            add(row, "div", player.rank, "muted");
+        }
+
+    } else {
+
+        $("leaderboardUpdated").textContent =
+            "Standings will appear after the first live leaderboard update.";
+
+    }
+
+    for (const reward of data.rewards) {
+        const card = add($("rewardList"), "div", "", "calendar-card");
+
+        add(card, "h3", reward.name);
+        add(card, "p", reward.description);
+        add(card, "strong", `${reward.cost} Stardust`, "gold");
+    }
+}
+
+async function loadGuild() {
+
+    try {
+
+        const response = await fetch("./guild-data.json", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Guild data unavailable");
+        }
+
+        render(await response.json());
+
+    } catch (error) {
+
+        $("questName").textContent = "Unable to load Guild data";
+        $("questDescription").textContent =
+            "Please refresh the page and try again.";
+
+        console.error(error);
+    }
+}
+
+loadGuild();
+setInterval(loadGuild, 60000);
+</script>
+
+</body>
+</html>

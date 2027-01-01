@@ -1,0 +1,498 @@
+{
+    "event": "Manda's 31 Days of Birthday",
+    "year": 2027,
+    "month": 1,
+    "timeZone": "America/Chicago",
+    "dailyCheckinXP": 10,
+    "chapters": [
+        {
+            "id": 1,
+            "name": "The Awakening",
+            "startDay": 1,
+            "endDay": 7,
+            "boss": "Cosmic Slime"
+        },
+        {
+            "id": 2,
+            "name": "Rise of the Noodles",
+            "startDay": 8,
+            "endDay": 14,
+            "boss": "Noodle Hydra"
+        },
+        {
+            "id": 3,
+            "name": "Cosmic Chaos",
+            "startDay": 15,
+            "endDay": 21,
+            "boss": "Chaos Titan"
+        },
+        {
+            "id": 4,
+            "name": "The Noodle Council",
+            "startDay": 22,
+            "endDay": 28,
+            "boss": "Astral Overlord"
+        },
+        {
+            "id": 5,
+            "name": "The Birthday Ascension",
+            "startDay": 29,
+            "endDay": 31,
+            "boss": null
+        }
+    ],
+    "campaignQuests": [
+        {
+            "id": "campaign-01",
+            "day": 1,
+            "name": "The Guild Awakens",
+            "description": "Join the Guild and introduce yourself to your fellow adventurers.",
+            "type": "community",
+            "xp": 100,
+            "period": "campaign",
+            "chapter": 1,
+            "liveOnly": false
+        },
+        {
+            "id": "campaign-02",
+            "day": 2,
+            "name": "Party of Noodles",
+            "description": "Participate in our first community gaming adventure.",
+            "type": "community",
+            "xp": 75,
+            "period": "campaign",
+            "chapter": 1,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-03",
+            "day": 3,
+            "name": "Familiar Summoning",
+            "description": "Share a picture of your pet or describe your dream magical companion in Discord.",
+            "type": "offline",
+            "xp": 25,
+            "period": "campaign",
+            "chapter": 1,
+            "liveOnly": false
+        },
+        {
+            "id": "campaign-04",
+            "day": 4,
+            "name": "Choose Your Fighter",
+            "description": "Help Manda choose her gameplay loadout.",
+            "type": "manda",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 1,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-05",
+            "day": 5,
+            "name": "The Cosmic Scavenger Hunt",
+            "description": "Solve the hidden clue and complete the Discord scavenger hunt.",
+            "type": "individual",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 1,
+            "liveOnly": false
+        },
+        {
+            "id": "campaign-06",
+            "day": 6,
+            "name": "Against All Odds",
+            "description": "Help Manda complete a difficult gameplay challenge.",
+            "type": "manda",
+            "xp": 75,
+            "period": "campaign",
+            "chapter": 1,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-07",
+            "day": 7,
+            "name": "The First Cosmic Trial",
+            "description": "Join forces with the Guild to defeat the Cosmic Slime.",
+            "type": "boss",
+            "xp": 150,
+            "period": "campaign",
+            "chapter": 1,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-08",
+            "day": 8,
+            "name": "Loot Goblin",
+            "description": "Help Manda complete the featured loot objective.",
+            "type": "manda",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 2,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-09",
+            "day": 9,
+            "name": "Noodle Alliance",
+            "description": "Team up with fellow adventurers during community game night.",
+            "type": "community",
+            "xp": 75,
+            "period": "campaign",
+            "chapter": 2,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-10",
+            "day": 10,
+            "name": "Guild Lore",
+            "description": "Share a memorable gaming story in Discord.",
+            "type": "offline",
+            "xp": 25,
+            "period": "campaign",
+            "chapter": 2,
+            "liveOnly": false
+        },
+        {
+            "id": "campaign-11",
+            "day": 11,
+            "name": "The Underdog",
+            "description": "Help Manda survive using a difficult or disadvantaged loadout.",
+            "type": "manda",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 2,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-12",
+            "day": 12,
+            "name": "Clip Collector",
+            "description": "Submit a memorable stream moment or clip.",
+            "type": "individual",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 2,
+            "liveOnly": false
+        },
+        {
+            "id": "campaign-13",
+            "day": 13,
+            "name": "Guardian's Oath",
+            "description": "Participate in the featured teamwork challenge.",
+            "type": "community",
+            "xp": 75,
+            "period": "campaign",
+            "chapter": 2,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-14",
+            "day": 14,
+            "name": "The Noodle Hydra",
+            "description": "Unite the Guild and defeat the Noodle Hydra.",
+            "type": "boss",
+            "xp": 150,
+            "period": "campaign",
+            "chapter": 2,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-15",
+            "day": 15,
+            "name": "Chaos Roulette",
+            "description": "Vote for a random gameplay challenge for Manda.",
+            "type": "manda",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 3,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-16",
+            "day": 16,
+            "name": "Cosmic Game Night",
+            "description": "Join the Guild for a special community gaming event.",
+            "type": "community",
+            "xp": 100,
+            "period": "campaign",
+            "chapter": 3,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-17",
+            "day": 17,
+            "name": "Meme Dimension",
+            "description": "Share a funny meme or original creation in Discord.",
+            "type": "offline",
+            "xp": 25,
+            "period": "campaign",
+            "chapter": 3,
+            "liveOnly": false
+        },
+        {
+            "id": "campaign-18",
+            "day": 18,
+            "name": "Forbidden Loadout",
+            "description": "Help Manda complete a challenge with an unusual loadout.",
+            "type": "manda",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 3,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-19",
+            "day": 19,
+            "name": "Noodle Detective",
+            "description": "Investigate clues and solve the Guild's Discord mystery.",
+            "type": "individual",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 3,
+            "liveOnly": false
+        },
+        {
+            "id": "campaign-20",
+            "day": 20,
+            "name": "Chat Takes Control",
+            "description": "Participate in chat-controlled gameplay decisions.",
+            "type": "community",
+            "xp": 75,
+            "period": "campaign",
+            "chapter": 3,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-21",
+            "day": 21,
+            "name": "The Chaos Titan",
+            "description": "Help the Guild defeat the mighty Chaos Titan.",
+            "type": "boss",
+            "xp": 150,
+            "period": "campaign",
+            "chapter": 3,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-22",
+            "day": 22,
+            "name": "Council Summoning",
+            "description": "Submit an idea for a future community event.",
+            "type": "individual",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 4,
+            "liveOnly": false
+        },
+        {
+            "id": "campaign-23",
+            "day": 23,
+            "name": "Alliance Day",
+            "description": "Participate in a multiplayer community adventure.",
+            "type": "community",
+            "xp": 100,
+            "period": "campaign",
+            "chapter": 4,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-24",
+            "day": 24,
+            "name": "Guild Appreciation",
+            "description": "Share a positive message with another community member.",
+            "type": "offline",
+            "xp": 25,
+            "period": "campaign",
+            "chapter": 4,
+            "liveOnly": false
+        },
+        {
+            "id": "campaign-25",
+            "day": 25,
+            "name": "The People's Champion",
+            "description": "Vote for Manda's next gameplay challenge.",
+            "type": "community",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 4,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-26",
+            "day": 26,
+            "name": "Design a Side Quest",
+            "description": "Create and submit your own idea for a Guild side quest.",
+            "type": "individual",
+            "xp": 50,
+            "period": "campaign",
+            "chapter": 4,
+            "liveOnly": false
+        },
+        {
+            "id": "campaign-27",
+            "day": 27,
+            "name": "Legendary Trial",
+            "description": "Help Manda attempt a legendary gameplay objective.",
+            "type": "manda",
+            "xp": 75,
+            "period": "campaign",
+            "chapter": 4,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-28",
+            "day": 28,
+            "name": "The Astral Overlord",
+            "description": "Join the Guild's final boss battle against the Astral Overlord.",
+            "type": "boss",
+            "xp": 150,
+            "period": "campaign",
+            "chapter": 4,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-29",
+            "day": 29,
+            "name": "Road to Ascension",
+            "description": "Participate in the final featured gameplay challenge.",
+            "type": "manda",
+            "xp": 100,
+            "period": "campaign",
+            "chapter": 5,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-30",
+            "day": 30,
+            "name": "The Cosmic Ball",
+            "description": "Celebrate birthday eve with the Noodle Guild.",
+            "type": "community",
+            "xp": 150,
+            "period": "campaign",
+            "chapter": 5,
+            "liveOnly": true
+        },
+        {
+            "id": "campaign-31",
+            "day": 31,
+            "name": "Birthday Ascension",
+            "description": "Celebrate Manda's birthday and the conclusion of our cosmic adventure.",
+            "type": "finale",
+            "xp": 250,
+            "period": "campaign",
+            "chapter": 5,
+            "liveOnly": true
+        }
+    ],
+    "bonusQuests": [
+        {
+            "id": "daily_question",
+            "name": "Message of the Day",
+            "xp": 10,
+            "period": "daily"
+        },
+        {
+            "id": "roll_call",
+            "name": "Roll Call",
+            "xp": 10,
+            "period": "daily",
+            "checkinAlias": true
+        },
+        {
+            "id": "tavern_talk",
+            "name": "Tavern Talk",
+            "xp": 10,
+            "period": "daily"
+        },
+        {
+            "id": "party_support",
+            "name": "Party Support",
+            "xp": 15,
+            "period": "daily"
+        },
+        {
+            "id": "good_noodle",
+            "name": "Good Noodle",
+            "xp": 15,
+            "period": "daily"
+        },
+        {
+            "id": "clip_collector",
+            "name": "Clip Collector",
+            "xp": 30,
+            "period": "weekly"
+        },
+        {
+            "id": "party_member",
+            "name": "Party Member",
+            "xp": 50,
+            "period": "weekly"
+        },
+        {
+            "id": "adventurer",
+            "name": "Adventurer",
+            "xp": 40,
+            "period": "weekly"
+        },
+        {
+            "id": "creative_noodle",
+            "name": "Creative Noodle",
+            "xp": 50,
+            "period": "weekly"
+        },
+        {
+            "id": "side_quest_specialist",
+            "name": "Side Quest Specialist",
+            "xp": 50,
+            "period": "weekly"
+        }
+    ],
+    "rewards": [
+        {
+            "name": "Cosmic Celebration",
+            "description": "Trigger a special animated stream celebration.",
+            "cost": 100,
+            "category": "celebration"
+        },
+        {
+            "name": "Paint the Universe",
+            "description": "Choose Manda's Govee lighting color for five minutes.",
+            "cost": 150,
+            "category": "lighting"
+        },
+        {
+            "name": "Summon the Squirrel",
+            "description": "Summon a special mascot animation.",
+            "cost": 200,
+            "category": "mascot"
+        },
+        {
+            "name": "Cosmic Soundboard",
+            "description": "Choose an exclusive sound effect.",
+            "cost": 250,
+            "category": "audio"
+        },
+        {
+            "name": "Chaos Commander",
+            "description": "Choose an approved gameplay challenge.",
+            "cost": 500,
+            "category": "gameplay"
+        },
+        {
+            "name": "Name That Adventure",
+            "description": "Suggest a name for a future stream adventure.",
+            "cost": 750,
+            "category": "community"
+        },
+        {
+            "name": "Guild VIP Experience",
+            "description": "Receive special community recognition and approved perks.",
+            "cost": 1000,
+            "category": "vip"
+        }
+    ],
+    "leaderboard": [],
+    "leaderboardUpdatedAt": null,
+    "exportedAt": "2027-01-01T14:36:42.414Z",
+    "sourceMode": "TEST"
+}
